@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lecture 5: URLs, HTTP, Web Browsers, and Web Servers</title>
+</head>
+<body>
+    <header>
+        <h1>Lecture 5: URLs, HTTP, Web Browsers, and Web Servers</h1>
+        <p>CS 44105 - Web Programming Course Summary</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="lecture1.html">Lecture 1</a></li>
+            <li><a href="lecture2.html">Lecture 2</a></li>
+            <li><a href="lecture3.html">Lecture 3</a></li>
+            <li><a href="lecture4.html">Lecture 4</a></li>
+            <li><a href="lecture5.html">Lecture 5</a></li>
+            <li><a href="lab1.html">Lab Activities</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section>
+            <h2>Advanced URL Concepts</h2>
+            <p>Building on the basic URL structure, this section covers advanced URL concepts and their practical applications in web development.</p>
+
+            <figure>
+                <img src="images/myportfolio-lect5.png"
+                     alt="Web browser screenshot showing a professional portfolio website with clean URL structure, navigation menu, and responsive design elements"
+                     title="Professional Web Portfolio Example"
+                     width="550" height="400">
+                <figcaption>Web Portfolio- <a href="https://summerlincodes.github.io/My-Portfolio/index.html" target="_blank">Source: Brandon Summerlin's Portfolio</a></figcaption>
+            </figure>
+
+            <h3>URL Parameters and Query Strings</h3>
+            <p><strong>Query strings</strong> allow passing data to web pages through the URL. They start with a question mark (?) and contain key-value pairs.</p>
+
+            <h4>Query String Structure</h4>
+            <p><strong>Format:</strong> <code>?parameter1=value1&amp;parameter2=value2&amp;parameter3=value3</code></p>
+
+            <h4>Common Use Cases</h4>
+            <ul>
+                <li><strong>Search Parameters:</strong> ?q=web+development&amp;category=tutorials</li>
+                <li><strong>Pagination:</strong> ?page=2&amp;limit=10</li>
+                <li><strong>Filtering:</strong> ?color=blue&amp;size=large&amp;price=100-200</li>
+                <li><strong>Tracking:</strong> ?utm_source=google&amp;utm_medium=cpc</li>
+                <li><strong>Language/Locale:</strong> ?lang=en&amp;region=us</li>
+            </ul>
+
+            <h4>Query String Examples</h4>
+            <ul>
+                <li><strong>Search:</strong> https://example.com/search?q=javascript&amp;type=tutorial - Search for JavaScript tutorials</li>
+                <li><strong>Product Filter:</strong> https://shop.com/products?category=electronics&amp;brand=apple - Filter products by category and brand</li>
+                <li><strong>API Request:</strong> https://api.example.com/users?limit=50&amp;offset=100 - Get 50 users starting from position 100</li>
+                <li><strong>Form Submission:</strong> https://example.com/contact?name=John&amp;email=john@example.com - Submit contact form data via GET</li>
+            </ul>
+
+            <h3>URL Fragments and Anchors</h3>
+            <p><strong>Fragments</strong> (also called anchors) allow linking to specific sections within a web page.</p>
+
+            <h4>Fragment Syntax</h4>
+            <ul>
+                <li><strong>Basic Fragment:</strong> #section-name</li>
+                <li><strong>Element ID:</strong> #introduction</li>
+                <li><strong>Named Anchor:</strong> #top</li>
+            </ul>
+
+            <h4>Fragment Examples</h4>
+            <ul>
+                <li>https://example.com/article.html#conclusion</li>
+                <li>https://docs.example.com/guide#installation</li>
+                <li>https://blog.example.com/post#comments</li>
+            </ul>
+
+            <h3>URL Shortening and Redirection</h3>
+            <p>URL shortening services create shorter aliases for long URLs, useful for sharing and tracking.</p>
+
+            <h4>Benefits of URL Shortening</h4>
+            <ul>
+                <li><strong>Easier Sharing:</strong> Shorter URLs are easier to share and remember</li>
+                <li><strong>Analytics:</strong> Track clicks and user behavior</li>
+                <li><strong>Branding:</strong> Custom short domains for brand recognition</li>
+                <li><strong>Link Management:</strong> Update destination without changing short URL</li>
+            </ul>
+
+            <h4>Popular URL Shortening Services</h4>
+            <ul>
+                <li><strong>bit.ly</strong> - Comprehensive analytics and custom domains</li>
+                <li><strong>tinyurl.com</strong> - Simple, no-registration shortening</li>
+                <li><strong>goo.gl</strong> - Google's URL shortener (discontinued)</li>
+                <li><strong>t.co</strong> - Twitter's automatic URL shortening</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>HTTP Protocol Deep Dive</h2>
+            <p><strong>HTTP (HyperText Transfer Protocol)</strong> is the foundation of data communication on the World Wide Web. Understanding HTTP is crucial for web development.</p>
+
+            <h3>HTTP Request-Response Cycle</h3>
+            <p>HTTP follows a simple request-response model between clients and servers.</p>
+
+            <h4>HTTP Request Process</h4>
+            <ol>
+                <li><strong>Client Request:</strong> Browser sends HTTP request to server</li>
+                <li><strong>Server Processing:</strong> Server processes the request</li>
+                <li><strong>Server Response:</strong> Server sends HTTP response back to client</li>
+                <li><strong>Client Processing:</strong> Browser processes and displays the response</li>
+            </ol>
+
+            <h3>HTTP Methods</h3>
+            <p>HTTP methods (also called verbs) indicate the desired action to be performed on a resource.</p>
+
+            <h4>Common HTTP Methods</h4>
+            <ul>
+                <li><strong>GET (Safe, Idempotent):</strong> Retrieve data - Loading web pages, fetching data</li>
+                <li><strong>POST (Not Safe, Not Idempotent):</strong> Submit data - Form submissions, creating resources</li>
+                <li><strong>PUT (Not Safe, Idempotent):</strong> Update/replace resource - Updating entire resources</li>
+                <li><strong>PATCH (Not Safe, Not Idempotent):</strong> Partial update - Updating part of a resource</li>
+                <li><strong>DELETE (Not Safe, Idempotent):</strong> Remove resource - Deleting resources</li>
+                <li><strong>HEAD (Safe, Idempotent):</strong> Get headers only - Checking if resource exists</li>
+                <li><strong>OPTIONS (Safe, Idempotent):</strong> Get allowed methods - CORS preflight requests</li>
+            </ul>
+
+            <h3>HTTP Status Codes</h3>
+            <p>HTTP status codes indicate the result of the HTTP request.</p>
+
+            <h4>Status Code Categories</h4>
+            <ul>
+                <li><strong>1xx Informational:</strong> Request received, continuing process</li>
+                <li><strong>2xx Success:</strong> Request successfully received, understood, and accepted</li>
+                <li><strong>3xx Redirection:</strong> Further action needs to be taken to complete request</li>
+                <li><strong>4xx Client Error:</strong> Request contains bad syntax or cannot be fulfilled</li>
+                <li><strong>5xx Server Error:</strong> Server failed to fulfill valid request</li>
+            </ul>
+
+            <h4>Important HTTP Status Codes</h4>
+            <ul>
+                <li><strong>200 OK:</strong> Request successful - Normal successful response</li>
+                <li><strong>201 Created:</strong> Resource created successfully - Successful POST request</li>
+                <li><strong>301 Moved Permanently:</strong> Resource permanently moved - URL changed permanently</li>
+                <li><strong>302 Found:</strong> Resource temporarily moved - Temporary redirect</li>
+                <li><strong>400 Bad Request:</strong> Invalid request syntax - Malformed request</li>
+                <li><strong>401 Unauthorized:</strong> Authentication required - Login required</li>
+                <li><strong>403 Forbidden:</strong> Access denied - Insufficient permissions</li>
+                <li><strong>404 Not Found:</strong> Resource not found - Page doesn't exist</li>
+                <li><strong>500 Internal Server Error:</strong> Server encountered error - Server-side problem</li>
+                <li><strong>503 Service Unavailable:</strong> Server temporarily unavailable - Server overloaded or maintenance</li>
+            </ul>
+
+            <h3>HTTP Headers</h3>
+            <p>HTTP headers provide additional information about the request or response.</p>
+
+            <h4>Common Request Headers</h4>
+            <ul>
+                <li><strong>User-Agent:</strong> Information about the client browser</li>
+                <li><strong>Accept:</strong> Media types the client can handle</li>
+                <li><strong>Accept-Language:</strong> Preferred languages</li>
+                <li><strong>Authorization:</strong> Authentication credentials</li>
+                <li><strong>Cookie:</strong> Previously stored cookies</li>
+                <li><strong>Referer:</strong> URL of the referring page</li>
+            </ul>
+
+            <h4>Common Response Headers</h4>
+            <ul>
+                <li><strong>Content-Type:</strong> Media type of the response body</li>
+                <li><strong>Content-Length:</strong> Size of the response body</li>
+                <li><strong>Set-Cookie:</strong> Cookies to be stored by client</li>
+                <li><strong>Location:</strong> URL for redirects</li>
+                <li><strong>Cache-Control:</strong> Caching directives</li>
+                <li><strong>Server:</strong> Information about the server software</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Web Browsers and Web Servers</h2>
+            <p>Understanding the relationship between web browsers and web servers is essential for web development.</p>
+
+            <h3>Web Browsers</h3>
+            <p>Web browsers are client applications that request, receive, and display web content.</p>
+
+            <h4>Browser Features</h4>
+            <ul>
+                <li>HTML parsing and rendering</li>
+                <li>CSS styling and layout</li>
+                <li>JavaScript execution</li>
+                <li>HTTP request handling</li>
+                <li>User interface and navigation</li>
+            </ul>
+
+            <h4>Popular Web Browsers</h4>
+            <ul>
+                <li><strong>Google Chrome:</strong> Most popular browser with V8 JavaScript engine</li>
+                <li><strong>Mozilla Firefox:</strong> Open-source browser with strong privacy features</li>
+                <li><strong>Safari:</strong> Apple's browser optimized for macOS and iOS</li>
+                <li><strong>Microsoft Edge:</strong> Modern browser replacing Internet Explorer</li>
+                <li><strong>Opera:</strong> Feature-rich browser with built-in VPN and tools</li>
+            </ul>
+
+            <h3>Web Servers</h3>
+            <p>Web servers are programs that serve web content to browsers over HTTP/HTTPS.</p>
+
+            <h4>Server Functions</h4>
+            <ul>
+                <li>Process HTTP requests from browsers</li>
+                <li>Serve static files (HTML, CSS, JavaScript, images)</li>
+                <li>Execute server-side scripts and applications</li>
+                <li>Manage security and authentication</li>
+                <li>Handle multiple concurrent connections</li>
+            </ul>
+
+            <h4>Popular Web Servers</h4>
+            <ul>
+                <li><strong>Apache HTTP Server:</strong> Most widely used open-source web server</li>
+                <li><strong>Nginx:</strong> High-performance server known for speed and efficiency</li>
+                <li><strong>Microsoft IIS:</strong> Windows-based server with .NET integration</li>
+                <li><strong>Node.js:</strong> JavaScript runtime that can function as a web server</li>
+                <li><strong>LiteSpeed:</strong> Commercial server optimized for performance</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>HTML5 Form Enhancements</h2>
+            <p>HTML5 introduced new input types and form features for better user experience.</p>
+
+            <h3>New Input Types</h3>
+            <h4>New HTML5 Input Types</h4>
+            <ul>
+                <li><strong>date:</strong> Date picker - Modern browsers</li>
+                <li><strong>time:</strong> Time picker - Modern browsers</li>
+                <li><strong>datetime-local:</strong> Date and time picker - Modern browsers</li>
+                <li><strong>month:</strong> Month and year picker - Limited support</li>
+                <li><strong>week:</strong> Week picker - Limited support</li>
+                <li><strong>color:</strong> Color picker - Modern browsers</li>
+                <li><strong>range:</strong> Slider control - Good support</li>
+                <li><strong>search:</strong> Search input - Good support</li>
+            </ul>
+
+            <h3>Form Validation Attributes</h3>
+            <ul>
+                <li><strong>required</strong> - Makes field mandatory</li>
+                <li><strong>pattern</strong> - Regular expression validation</li>
+                <li><strong>min/max</strong> - Minimum/maximum values</li>
+                <li><strong>step</strong> - Increment for numeric inputs</li>
+                <li><strong>placeholder</strong> - Hint text</li>
+                <li><strong>autocomplete</strong> - Browser autocomplete behavior</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>HTML5 APIs and Features</h2>
+            <p>HTML5 introduced several APIs for enhanced web applications.</p>
+
+            <h3>Local Storage</h3>
+            <p>Store data locally in the user's browser:</p>
+            <ul>
+                <li><strong>localStorage</strong> - Persistent storage</li>
+                <li><strong>sessionStorage</strong> - Session-based storage</li>
+                <li>Larger storage capacity than cookies</li>
+                <li>Data stored as key-value pairs</li>
+            </ul>
+
+            <h3>Geolocation API</h3>
+            <p>Access the user's geographical location:</p>
+            <ul>
+                <li>Get current position</li>
+                <li>Watch position changes</li>
+                <li>Requires user permission</li>
+                <li>Works with GPS, WiFi, and cell towers</li>
+            </ul>
+
+            <h3>Drag and Drop API</h3>
+            <p>Enable drag and drop functionality:</p>
+            <ul>
+                <li>Drag elements within the page</li>
+                <li>Drop files from desktop</li>
+                <li>Custom drag images</li>
+                <li>Data transfer between elements</li>
+            </ul>
+
+            <h3>Web Workers</h3>
+            <p>Run JavaScript in background threads:</p>
+            <ul>
+                <li>Prevent UI blocking</li>
+                <li>Parallel processing</li>
+                <li>Message passing between threads</li>
+                <li>Ideal for heavy computations</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Accessibility in HTML5</h2>
+            <p>HTML5 improves web accessibility with semantic elements and ARIA support.</p>
+
+            <h3>Accessibility Best Practices</h3>
+            <ul>
+                <li><strong>Use semantic elements</strong> - Provides meaning to content</li>
+                <li><strong>Alt text for images</strong> - Describes images for screen readers</li>
+                <li><strong>Proper heading hierarchy</strong> - Logical document structure</li>
+                <li><strong>Form labels</strong> - Associate labels with form controls</li>
+                <li><strong>Keyboard navigation</strong> - Ensure all content is keyboard accessible</li>
+                <li><strong>Color contrast</strong> - Sufficient contrast for readability</li>
+            </ul>
+
+            <h3>ARIA (Accessible Rich Internet Applications)</h3>
+            <p>ARIA attributes enhance accessibility for dynamic content:</p>
+            <ul>
+                <li><strong>aria-label</strong> - Provides accessible name</li>
+                <li><strong>aria-describedby</strong> - References descriptive text</li>
+                <li><strong>aria-hidden</strong> - Hides decorative content</li>
+                <li><strong>role</strong> - Defines element's purpose</li>
+                <li><strong>aria-expanded</strong> - Indicates if collapsible content is open</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>HTML5 Best Practices</h2>
+            <p>Guidelines for writing clean, maintainable HTML5 code:</p>
+
+            <h3>Code Organization</h3>
+            <ul>
+                <li>Use proper document structure</li>
+                <li>Indent code consistently</li>
+                <li>Use meaningful element names</li>
+                <li>Comment complex sections</li>
+                <li>Validate HTML markup</li>
+            </ul>
+
+            <h3>Performance Optimization</h3>
+            <ul>
+                <li>Minimize HTTP requests</li>
+                <li>Optimize images and media</li>
+                <li>Use appropriate file formats</li>
+                <li>Enable compression</li>
+                <li>Lazy load content when possible</li>
+            </ul>
+
+            <h3>SEO Considerations</h3>
+            <ul>
+                <li>Use semantic markup</li>
+                <li>Optimize meta tags</li>
+                <li>Create descriptive URLs</li>
+                <li>Implement structured data</li>
+                <li>Ensure mobile-friendliness</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 CS 44105 Web Programming Course | Lecture 5: URLs, HTTP, Web Browsers, and Web Servers</p>
+    </footer>
+</body>
+</html>

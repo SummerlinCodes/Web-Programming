@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab Activities - Hands-On 1 and Hands-On 2</title>
+</head>
+<body>
+    <header>
+        <h1>Lab Activities - Hands-On Exercises</h1>
+        <p>CS 44105 - Web Programming Course | Practical HTML Exercises</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="lecture1.html">Lecture 1</a></li>
+            <li><a href="lecture2.html">Lecture 2</a></li>
+            <li><a href="lecture3.html">Lecture 3</a></li>
+            <li><a href="lecture4.html">Lecture 4</a></li>
+            <li><a href="lecture5.html">Lecture 5</a></li>
+            <li><a href="lab1.html">Lab Activities</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section>
+            <h2>Hands-On Activity 1: Basic HTML Structure and Elements</h2>
+            <p>This activity focuses on creating proper HTML document structure and using basic HTML elements.</p>
+
+            <figure>
+                <img src="images/hands-on-labex.jpg"
+                     alt="Simulation of programmers working on HTML coding and web development exercises"
+                     title="Hands-On Web Development Simulation"
+                     width="500" height="300">
+                <figcaption>Hands-On Web Development Lab - <a href="https://www.ixrlabs.com/blog/questions-on-virtual-lab-setup-in-college/" target="_blank">Source: IXRLabs</a></figcaption>
+            </figure>
+
+            <h3>Activity 1.1: Document Structure</h3>
+            <p><strong>Objective:</strong> Create a well-structured HTML5 document with proper semantic elements.</p>
+
+            <h4>Requirements:</h4>
+            <ol>
+                <li>Use proper HTML5 DOCTYPE declaration</li>
+                <li>Include appropriate meta tags in the head section</li>
+                <li>Create a semantic layout using header, nav, main, and footer elements</li>
+                <li>Use proper heading hierarchy (h1, h2, h3, etc.)</li>
+                <li>Include at least 3 paragraphs of meaningful content</li>
+            </ol>
+
+            <h4>Example Structure:</h4>
+            <pre>
+&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;My First Web Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header&gt;
+        &lt;h1&gt;Welcome to My Website&lt;/h1&gt;
+    &lt;/header&gt;
+
+    &lt;nav&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href="#home"&gt;Home&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#about"&gt;About&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#contact"&gt;Contact&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/nav&gt;
+
+    &lt;main&gt;
+        &lt;section id="home"&gt;
+            &lt;h2&gt;Home Section&lt;/h2&gt;
+            &lt;p&gt;This is the main content area...&lt;/p&gt;
+        &lt;/section&gt;
+    &lt;/main&gt;
+
+    &lt;footer&gt;
+        &lt;p&gt;&copy; 2024 My Website&lt;/p&gt;
+    &lt;/footer&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+            </pre>
+
+            <h3>Activity 1.2: Text Formatting and Lists</h3>
+            <p><strong>Objective:</strong> Practice using HTML text formatting elements and different types of lists.</p>
+
+            <h4>Text Formatting Examples:</h4>
+            <ul>
+                <li><strong>Bold text</strong> using &lt;strong&gt; element</li>
+                <li><em>Italic text</em> using &lt;em&gt; element</li>
+                <li><u>Underlined text</u> using &lt;u&gt; element</li>
+                <li><mark>Highlighted text</mark> using &lt;mark&gt; element</li>
+                <li><small>Small text</small> using &lt;small&gt; element</li>
+                <li><del>Deleted text</del> using &lt;del&gt; element</li>
+            </ul>
+
+            <h4>List Examples:</h4>
+            <h5>Unordered List (Bullet Points):</h5>
+            <ul>
+                <li>HTML - HyperText Markup Language</li>
+                <li>CSS - Cascading Style Sheets</li>
+            </ul>
+
+            <h5>Ordered List (Numbered):</h5>
+            <ol>
+                <li>Plan your website structure</li>
+                <li>Create HTML markup</li>
+                <li>Add CSS styling</li>
+                <li>Test and deploy</li>
+            </ol>
+
+            <h5>Definition List:</h5>
+            <dl>
+                <dt>HTML</dt>
+                <dd>The standard markup language for creating web pages</dd>
+                <dt>CSS</dt>
+                <dd>A style sheet language used for describing the presentation of a document</dd>
+                <dd>A programming language that enables interactive web pages</dd>
+            </dl>
+        </section>
+
+        <section>
+            <h2>Hands-On Activity 2: Links, Images, and Tables</h2>
+            <p>This activity focuses on creating hyperlinks, embedding images, and structuring data with tables.</p>
+
+            <h3>Activity 2.1: Creating Links</h3>
+            <p><strong>Objective:</strong> Practice creating different types of hyperlinks.</p>
+
+            <h4>Link Examples:</h4>
+            <ul>
+                <li><a href="https://www.w3.org/" target="_blank">External link to W3C</a> (opens in new tab)</li>
+                <li><a href="lecture1.html">Internal link to Lecture 1</a></li>
+                <li><a href="mailto:student@example.com">Email link</a></li>
+                <li><a href="#activity2-2">Anchor link to Activity 2.2</a></li>
+            </ul>
+
+            <h3 id="activity2-2">Activity 2.2: Working with Images</h3>
+            <p><strong>Objective:</strong> Learn to embed and properly format images in HTML.</p>
+
+            <h4>Image Best Practices:</h4>
+            <ul>
+                <li>Always include the <strong>alt</strong> attribute for accessibility</li>
+                <li>Use appropriate image formats (JPEG for photos, PNG for graphics)</li>
+                <li>Specify width and height attributes when possible</li>
+                <li>Use descriptive file names</li>
+                <li>Optimize image file sizes for web</li>
+            </ul>
+
+            <h4>Image Examples:</h4>
+            <figure>
+                <img src="https://via.placeholder.com/300x200/0066cc/ffffff?text=Sample+Image"
+                     alt="Sample placeholder image demonstrating proper image markup"
+                     width="300" height="200">
+                <figcaption>Figure 1: Sample image with proper alt text and caption</figcaption>
+            </figure>
+
+            <h4>Image Code Examples:</h4>
+            <pre>
+&lt;!-- Basic image --&gt;
+&lt;img src="images/photo.jpg" alt="Description of the image" width="400" height="300"&gt;
+
+&lt;!-- Image with figure and caption --&gt;
+&lt;figure&gt;
+    &lt;img src="images/diagram.png" alt="Web development process diagram"&gt;
+    &lt;figcaption&gt;Figure 1: The web development process&lt;/figcaption&gt;
+&lt;/figure&gt;
+
+&lt;!-- Image as a link --&gt;
+&lt;a href="large-image.jpg"&gt;
+    &lt;img src="thumbnail.jpg" alt="Click to view larger image"&gt;
+&lt;/a&gt;
+            </pre>
+
+            <h4>Data Organization Example:</h4>
+            <p>Instead of tables, you can organize data using lists and semantic markup:</p>
+            <pre>
+&lt;section&gt;
+    &lt;h3&gt;Student Information&lt;/h3&gt;
+    &lt;ul&gt;
+        &lt;li&gt;&lt;strong&gt;John Smith:&lt;/strong&gt; Age 20, Grade A&lt;/li&gt;
+        &lt;li&gt;&lt;strong&gt;Jane Doe:&lt;/strong&gt; Age 19, Grade B+&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;p&gt;&lt;strong&gt;Total Students: 2&lt;/strong&gt;&lt;/p&gt;
+&lt;/section&gt;
+            </pre>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 CS 44105 Web Programming Course | Lab Activities - Hands-On Exercises</p>
+    </footer>
+</body>
+</html>

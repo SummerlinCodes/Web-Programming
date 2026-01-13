@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lecture 4: Internet Protocols, Domain Name System, and URLs</title>
+</head>
+<body>
+    <header>
+        <h1>Lecture 4: Internet Protocols, Domain Name System, and URLs</h1>
+        <p>CS 44105 - Web Programming Course Summary</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="lecture1.html">Lecture 1</a></li>
+            <li><a href="lecture2.html">Lecture 2</a></li>
+            <li><a href="lecture3.html">Lecture 3</a></li>
+            <li><a href="lecture4.html">Lecture 4</a></li>
+            <li><a href="lecture5.html">Lecture 5</a></li>
+            <li><a href="lab1.html">Lab Activities</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section>
+            <h2>Internet Protocols</h2>
+            <p><strong>Internet protocols</strong> are standardized rules and procedures that govern how data is transmitted and received over the Internet. These protocols ensure reliable communication between different devices and networks.</p>
+
+            <figure>
+                <img src="images/internetprotocol-lect4.png"
+                     alt="TCP/IP protocol stack diagram showing the communication flow between different layers"
+                     title="TCP/IP Protocol Stack Communication"
+                     width="450" height="350">
+                <figcaption>Internet Protocol Communication Diagram - <a href="https://www.youngwonks.com/blog/What-is-the-Internet-Protocol" target="_blank">Source: YoungWonks</a></figcaption>
+            </figure>
+
+            <h3>The TCP/IP Protocol Suite</h3>
+            <p>TCP/IP (Transmission Control Protocol/Internet Protocol) is the fundamental communication protocol suite of the Internet.</p>
+
+            <h4>TCP/IP Protocol Stack</h4>
+            <ol>
+                <li><strong>Layer 4 - Application Layer:</strong> User interface and application services (HTTP, HTTPS, FTP, SMTP)</li>
+                <li><strong>Layer 3 - Transport Layer:</strong> End-to-end data delivery (TCP, UDP)</li>
+                <li><strong>Layer 2 - Internet Layer:</strong> Routing and addressing (IP, ICMP, ARP)</li>
+                <li><strong>Layer 1 - Network Access Layer:</strong> Physical network interface (Ethernet, WiFi, PPP)</li>
+            </ol>
+
+            <h3>Key Internet Protocols</h3>
+
+            <h4>IP (Internet Protocol)</h4>
+            <ul>
+                <li><strong>Purpose:</strong> Addressing and routing packets across networks</li>
+                <li><strong>IPv4:</strong> 32-bit addresses (e.g., 192.168.1.1)</li>
+                <li><strong>IPv6:</strong> 128-bit addresses (e.g., 2001:0db8:85a3::8a2e:0370:7334)</li>
+                <li><strong>Function:</strong> Ensures data packets reach their destination</li>
+            </ul>
+
+            <h4>TCP (Transmission Control Protocol)</h4>
+            <ul>
+                <li><strong>Reliable:</strong> Guarantees data delivery and order</li>
+                <li><strong>Connection-oriented:</strong> Establishes connection before data transfer</li>
+                <li><strong>Error checking:</strong> Detects and corrects transmission errors</li>
+                <li><strong>Flow control:</strong> Manages data transmission rate</li>
+            </ul>
+
+            <h4>UDP (User Datagram Protocol)</h4>
+            <ul>
+                <li><strong>Unreliable:</strong> No guarantee of delivery or order</li>
+                <li><strong>Connectionless:</strong> No connection establishment required</li>
+                <li><strong>Fast:</strong> Lower overhead than TCP</li>
+                <li><strong>Use cases:</strong> Real-time applications, gaming, streaming</li>
+            </ul>
+
+            <h4>HTTP/HTTPS (HyperText Transfer Protocol)</h4>
+            <ul>
+                <li><strong>HTTP:</strong> Protocol for transferring web pages</li>
+                <li><strong>HTTPS:</strong> Secure version using SSL/TLS encryption</li>
+                <li><strong>Stateless:</strong> Each request is independent</li>
+                <li><strong>Methods:</strong> GET, POST, PUT, DELETE, etc.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Domain Name System (DNS)</h2>
+            <p>The <strong>Domain Name System (DNS)</strong> is a hierarchical naming system that translates human-readable domain names into IP addresses that computers use to identify each other on the network.</p>
+
+            <h3>Why DNS is Needed</h3>
+            <ul>
+                <li><strong>Human-friendly:</strong> Easier to remember www.google.com than 172.217.164.110</li>
+                <li><strong>Flexibility:</strong> IP addresses can change without affecting domain names</li>
+                <li><strong>Load balancing:</strong> One domain can point to multiple IP addresses</li>
+                <li><strong>Organization:</strong> Hierarchical structure for managing names</li>
+            </ul>
+
+            <h3>DNS Hierarchy</h3>
+            <p>DNS uses a tree-like hierarchical structure:</p>
+
+            <h4>Domain Name Components</h4>
+            <p>Example: <strong>www.example.com</strong></p>
+            <ul>
+                <li><strong>Top-Level Domain (TLD):</strong> .com, .org, .edu, .gov</li>
+                <li><strong>Second-Level Domain:</strong> example (the main domain name)</li>
+                <li><strong>Subdomain:</strong> www (a subdivision of the domain)</li>
+            </ul>
+
+            <h4>Common Top-Level Domains</h4>
+            <ul>
+                <li><strong>.com (Generic):</strong> Commercial organizations - google.com, amazon.com</li>
+                <li><strong>.org (Generic):</strong> Non-profit organizations - wikipedia.org, mozilla.org</li>
+                <li><strong>.edu (Sponsored):</strong> Educational institutions - harvard.edu, mit.edu</li>
+                <li><strong>.gov (Sponsored):</strong> Government agencies - whitehouse.gov, nasa.gov</li>
+                <li><strong>.us (Country Code):</strong> United States - state.us, city.us</li>
+                <li><strong>.uk (Country Code):</strong> United Kingdom - bbc.co.uk, gov.uk</li>
+            </ul>
+
+            <h3>How DNS Resolution Works</h3>
+            <ol>
+                <li><strong>User Request:</strong> User types www.example.com in browser</li>
+                <li><strong>Local Cache Check:</strong> Browser checks local DNS cache</li>
+                <li><strong>Recursive Resolver:</strong> Query sent to ISP's DNS server</li>
+                <li><strong>Root Server Query:</strong> If not cached, query root DNS servers</li>
+                <li><strong>TLD Server Query:</strong> Root server directs to .com TLD servers</li>
+                <li><strong>Authoritative Server:</strong> TLD server directs to example.com's DNS server</li>
+                <li><strong>IP Address Return:</strong> Authoritative server returns IP address</li>
+                <li><strong>Connection:</strong> Browser connects to the IP address</li>
+            </ol>
+
+            <h3>Common DNS Record Types</h3>
+            <ul>
+                <li><strong>A Record:</strong> Maps domain to IPv4 address - example.com → 192.168.1.1</li>
+                <li><strong>AAAA Record:</strong> Maps domain to IPv6 address - example.com → 2001:db8::1</li>
+                <li><strong>CNAME Record:</strong> Canonical name (alias) - www.example.com → example.com</li>
+                <li><strong>MX Record:</strong> Mail exchange server - example.com → mail.example.com</li>
+                <li><strong>NS Record:</strong> Name server - example.com → ns1.example.com</li>
+                <li><strong>TXT Record:</strong> Text information - Verification, SPF records</li>
+            </ul>
+        </section>
+        <section>
+            <h2>URLs (Uniform Resource Locators)</h2>
+            <p>A <strong>URL (Uniform Resource Locator)</strong> is the address used to access resources on the Internet. URLs provide a standardized way to locate and retrieve web pages, files, and other resources.</p>
+
+            <h3>URL Structure</h3>
+            <p>A complete URL consists of several components:</p>
+            <p><strong>General Format:</strong> <code>protocol://domain:port/path?query#fragment</code></p>
+
+            <h4>URL Components Breakdown</h4>
+            <ul>
+                <li><strong>Protocol/Scheme (Required):</strong> Specifies how to access the resource - http, https, ftp, mailto</li>
+                <li><strong>Domain/Host (Required):</strong> Server where the resource is located - www.example.com, google.com</li>
+                <li><strong>Port (Optional):</strong> Network port on the server - :80 (HTTP), :443 (HTTPS), :8080</li>
+                <li><strong>Path (Optional):</strong> Location of the resource on the server - /folder/page.html, /images/photo.jpg</li>
+                <li><strong>Query String (Optional):</strong> Parameters passed to the resource - ?name=value&amp;id=123</li>
+                <li><strong>Fragment/Anchor (Optional):</strong> Specific section within the resource - #section1, #top</li>
+            </ul>
+
+            <h3>URL Examples</h3>
+
+            <h4>Complete URL Analysis</h4>
+            <p><strong>Example:</strong> <code>https://www.example.com:8080/products/laptops?category=gaming&amp;price=1000#reviews</code></p>
+
+            <ul>
+                <li><strong>Protocol:</strong> https (secure HTTP)</li>
+                <li><strong>Domain:</strong> www.example.com</li>
+                <li><strong>Port:</strong> 8080 (custom port)</li>
+                <li><strong>Path:</strong> /products/laptops</li>
+                <li><strong>Query:</strong> ?category=gaming&amp;price=1000</li>
+                <li><strong>Fragment:</strong> #reviews</li>
+            </ul>
+
+            <h4>Different Types of URLs</h4>
+            <ul>
+                <li><strong>Absolute URL:</strong> https://www.example.com/page.html - Complete address including protocol and domain</li>
+                <li><strong>Relative URL:</strong> /page.html or ../images/photo.jpg - Path relative to current location</li>
+                <li><strong>Protocol-relative:</strong> //www.example.com/page.html - Uses same protocol as current page</li>
+                <li><strong>Root-relative:</strong> /images/logo.png - Path from the website root</li>
+                <li><strong>Document-relative:</strong> page.html or ./page.html - Path relative to current document</li>
+            </ul>
+
+            <h3>URL Protocols</h3>
+            <p>Different protocols serve different purposes:</p>
+
+            <h4>Web Protocols</h4>
+            <ul>
+                <li><strong>HTTP (HyperText Transfer Protocol)</strong>
+                    <ul>
+                        <li>Standard protocol for web pages</li>
+                        <li>Default port: 80</li>
+                        <li>Not encrypted</li>
+                        <li>Example: http://www.example.com</li>
+                    </ul>
+                </li>
+                <li><strong>HTTPS (HTTP Secure)</strong>
+                    <ul>
+                        <li>Encrypted version of HTTP</li>
+                        <li>Default port: 443</li>
+                        <li>Uses SSL/TLS encryption</li>
+                        <li>Example: https://www.example.com</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <h4>Other Common Protocols</h4>
+            <ul>
+                <li><strong>FTP (File Transfer Protocol)</strong>
+                    <ul>
+                        <li>For transferring files</li>
+                        <li>Example: ftp://files.example.com</li>
+                    </ul>
+                </li>
+                <li><strong>MAILTO</strong>
+                    <ul>
+                        <li>For email addresses</li>
+                        <li>Example: mailto:user@example.com</li>
+                    </ul>
+                </li>
+                <li><strong>FILE</strong>
+                    <ul>
+                        <li>For local files</li>
+                        <li>Example: file:///C:/Documents/file.html</li>
+                    </ul>
+                </li>
+                <li><strong>TEL</strong>
+                    <ul>
+                        <li>For telephone numbers</li>
+                        <li>Example: tel:+1-555-123-4567</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <h3>URL Encoding</h3>
+            <p>Special characters in URLs must be encoded to ensure proper transmission.</p>
+
+            <h4>Why URL Encoding is Needed</h4>
+            <ul>
+                <li><strong>Reserved Characters:</strong> Some characters have special meaning in URLs</li>
+                <li><strong>Unsafe Characters:</strong> Spaces and special symbols need encoding</li>
+                <li><strong>Non-ASCII Characters:</strong> International characters must be encoded</li>
+            </ul>
+
+            <h4>URL Encoding Examples</h4>
+            <ul>
+                <li><strong>Space:</strong> %20 or + - Spaces in URLs</li>
+                <li><strong>&amp; (Ampersand):</strong> %26 - Used in query parameters</li>
+                <li><strong>? (Question mark):</strong> %3F - Starts query string</li>
+                <li><strong># (Hash/pound sign):</strong> %23 - Fragment identifier</li>
+                <li><strong>% (Percent sign):</strong> %25 - Encoding indicator itself</li>
+            </ul>
+
+            <h3>URL Best Practices</h3>
+            <ul>
+                <li><strong>Keep URLs Simple:</strong> Use clear, descriptive paths</li>
+                <li><strong>Use Hyphens:</strong> Separate words with hyphens, not underscores</li>
+                <li><strong>Lowercase:</strong> Use lowercase letters for consistency</li>
+                <li><strong>Avoid Special Characters:</strong> Stick to alphanumeric characters and hyphens</li>
+                <li><strong>Be Descriptive:</strong> URLs should indicate page content</li>
+                <li><strong>Use HTTPS:</strong> Always use secure protocols when possible</li>
+                <li><strong>Consistent Structure:</strong> Maintain logical hierarchy in paths</li>
+            </ul>
+
+            <h4>Good URL Examples</h4>
+            <ul>
+                <li>https://www.example.com/products/laptops</li>
+                <li>https://blog.example.com/2024/web-development-tips</li>
+                <li>https://www.university.edu/departments/computer-science</li>
+            </ul>
+
+            <h4>Poor URL Examples</h4>
+            <ul>
+                <li>http://www.example.com/page.php?id=123&amp;cat=5&amp;type=A</li>
+                <li>https://site.com/Products_And_Services/Laptop%20Computers</li>
+                <li>http://example.com/p1/p2/p3/p4/p5/page.html</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 CS 44105 Web Programming Course | Lecture 4: Internet Protocols, Domain Name System, and URLs</p>
+    </footer>
+</body>
+</html>

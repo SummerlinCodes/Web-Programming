@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lecture 3: Internet and Working with Web Development</title>
+</head>
+<body>
+    <header>
+        <h1>Lecture 3: Internet and Working with Web Development</h1>
+        <p>CS 44105 - Web Programming Course Summary</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="lecture1.html">Lecture 1</a></li>
+            <li><a href="lecture2.html">Lecture 2</a></li>
+            <li><a href="lecture3.html">Lecture 3</a></li>
+            <li><a href="lecture4.html">Lecture 4</a></li>
+            <li><a href="lecture5.html">Lecture 5</a></li>
+            <li><a href="lab1.html">Lab Activities</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section>
+            <h2>Understanding the Internet Infrastructure</h2>
+            <p>The <strong>Internet</strong> is a global network of interconnected computers that communicate using standardized protocols. Understanding its structure is essential for web development.</p>
+
+            <figure>
+                <img src="images/internet-lect3.jpg"
+                     alt="Internet infrastructure diagram showing global network connections, and data flow between different continents"
+                     title="Global Internet Infrastructure Network"
+                     width="600" height="400">
+                <figcaption>Internet Global Infrastructure - <a href="https://www.vecteezy.com/vector-art/26754067" target="_blank">Source: Vecteezy</a></figcaption>
+            </figure>
+
+            <h3>What is the Internet?</h3>
+            <p>The Internet is a worldwide network of computer networks that allows computers to communicate with each other. It's the underlying infrastructure that supports various services including the World Wide Web, email, file transfer, and more.</p>
+
+            <h4>Key Components of the Internet:</h4>
+            <ul>
+                <li><strong>Internet Service Providers (ISPs)</strong> - Companies that provide internet access to consumers and businesses</li>
+                <li><strong>Routers and Switches</strong> - Hardware devices that direct data traffic between networks</li>
+                <li><strong>Servers</strong> - Computers that provide services and resources to other computers</li>
+                <li><strong>Protocols</strong> - Rules and standards for communication between devices</li>
+                <li><strong>Infrastructure</strong> - Physical cables, wireless connections, and data centers</li>
+            </ul>
+
+            <h3>Internet vs. World Wide Web</h3>
+            <p>Many people use these terms interchangeably, but they are different:</p>
+
+            <h4>Internet vs. World Wide Web Comparison</h4>
+            <ul>
+                <li><strong>Definition:</strong> Internet = Global network infrastructure | World Wide Web = Service that runs on the Internet</li>
+                <li><strong>Components:</strong> Internet = Hardware, software, protocols | World Wide Web = Web pages, websites, browsers</li>
+                <li><strong>Protocols:</strong> Internet = TCP/IP, FTP, SMTP, HTTP | World Wide Web = Primarily HTTP and HTTPS</li>
+                <li><strong>Created:</strong> Internet = 1960s-1970s (ARPANET) | World Wide Web = 1989 by Tim Berners-Lee</li>
+                <li><strong>Purpose:</strong> Internet = Connect networks globally | World Wide Web = Share information via web pages</li>
+            </ul>
+
+            <h3>How Data Travels on the Internet</h3>
+            <ol>
+                <li><strong>Data Packetization</strong> - Information is broken into small packets</li>
+                <li><strong>Routing</strong> - Packets are sent through various network paths</li>
+                <li><strong>Switching</strong> - Routers determine the best path for each packet</li>
+                <li><strong>Reassembly</strong> - Packets are reassembled at the destination</li>
+                <li><strong>Error Checking</strong> - System verifies data integrity</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2>Web Development Workflow and Process</h2>
+            <p>Successful web development requires a systematic approach from planning to deployment and maintenance.</p>
+
+            <h3>Phase 1: Planning and Analysis</h3>
+            <h4>Requirements Gathering</h4>
+            <ul>
+                <li><strong>Client Needs</strong> - Understanding what the client wants to achieve</li>
+                <li><strong>Target Audience</strong> - Identifying who will use the website</li>
+                <li><strong>Functionality Requirements</strong> - Listing features and capabilities needed</li>
+                <li><strong>Technical Constraints</strong> - Budget, timeline, and technology limitations</li>
+                <li><strong>Content Strategy</strong> - Planning what content will be included</li>
+            </ul>
+
+            <h4>Project Planning</h4>
+            <ul>
+                <li><strong>Site Map Creation</strong> - Organizing website structure and navigation</li>
+                <li><strong>Wireframing</strong> - Creating basic layout sketches</li>
+                <li><strong>Technology Stack Selection</strong> - Choosing appropriate tools and frameworks</li>
+                <li><strong>Timeline Development</strong> - Setting milestones and deadlines</li>
+                <li><strong>Resource Allocation</strong> - Assigning team members and responsibilities</li>
+            </ul>
+
+            <h3>Phase 2: Design and Prototyping</h3>
+            <h4>Visual Design</h4>
+            <ul>
+                <li><strong>Mockups</strong> - Creating detailed visual representations</li>
+                <li><strong>Color Schemes</strong> - Selecting appropriate colors for branding</li>
+                <li><strong>Typography</strong> - Choosing fonts and text styling</li>
+                <li><strong>Image Selection</strong> - Finding or creating appropriate graphics</li>
+                <li><strong>Responsive Design</strong> - Ensuring compatibility across devices</li>
+            </ul>
+
+            <h4>User Experience (UX) Design</h4>
+            <ul>
+                <li><strong>User Journey Mapping</strong> - Planning how users will navigate</li>
+                <li><strong>Accessibility Considerations</strong> - Ensuring usability for all users</li>
+                <li><strong>Performance Planning</strong> - Optimizing for speed and efficiency</li>
+                <li><strong>Interaction Design</strong> - Planning user interface behaviors</li>
+            </ul>
+
+            <h3>Phase 3: Development</h3>
+            <h4>Front-end Development</h4>
+            <ul>
+                <li><strong>HTML Structure</strong> - Creating semantic markup</li>
+                <li><strong>CSS Styling</strong> - Implementing visual design</li>
+                <li><strong>JavaScript Functionality</strong> - Adding interactivity</li>
+                <li><strong>Responsive Implementation</strong> - Ensuring mobile compatibility</li>
+                <li><strong>Browser Testing</strong> - Checking compatibility across browsers</li>
+            </ul>
+
+            <h4>Back-end Development</h4>
+            <ul>
+                <li><strong>Server Setup</strong> - Configuring web server environment</li>
+                <li><strong>Database Design</strong> - Creating data storage structure</li>
+                <li><strong>API Development</strong> - Building server-side functionality</li>
+                <li><strong>Security Implementation</strong> - Adding authentication and protection</li>
+                <li><strong>Performance Optimization</strong> - Improving server response times</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Setting Up a Development Environment</h2>
+            <p>A proper development environment is crucial for efficient web development work.</p>
+
+            <h3>Essential Software Tools</h3>
+
+            <h4>Code Editors and IDEs</h4>
+            <h4>Popular Development Tools</h4>
+            <ul>
+                <li><strong>Visual Studio Code (Free):</strong> Code Editor - Best for general web development</li>
+                <li><strong>Sublime Text (Paid):</strong> Code Editor - Best for fast editing and large files</li>
+                <li><strong>WebStorm (Paid):</strong> IDE - Best for JavaScript development</li>
+                <li><strong>Atom (Free):</strong> Code Editor - Best for customization</li>
+                <li><strong>Brackets (Free):</strong> Code Editor - Best for front-end development</li>
+            </ul>
+
+            <h4>Version Control Systems</h4>
+            <ul>
+                <li><strong>Git</strong> - Distributed version control system
+                    <ul>
+                        <li>Track changes in code over time</li>
+                        <li>Collaborate with team members</li>
+                        <li>Create branches for different features</li>
+                        <li>Merge changes safely</li>
+                    </ul>
+                </li>
+                <li><strong>GitHub/GitLab/Bitbucket</strong> - Online Git repositories
+                    <ul>
+                        <li>Remote code storage</li>
+                        <li>Collaboration tools</li>
+                        <li>Issue tracking</li>
+                        <li>Project management features</li>
+                    </ul>
+                </li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Local Development Server Setup</h2>
+            <p>Running a local server allows you to test your web applications before deploying them to production.</p>
+
+            <h3>Popular Local Server Solutions</h3>
+            <ul>
+                <li><strong>XAMPP</strong> - Cross-platform (Windows, macOS, Linux)
+                    <ul>
+                        <li>Apache web server</li>
+                        <li>MySQL database</li>
+                        <li>PHP programming language</li>
+                        <li>phpMyAdmin database management</li>
+                    </ul>
+                </li>
+                <li><strong>WAMP</strong> - Windows-specific stack
+                    <ul>
+                        <li>Windows operating system</li>
+                        <li>Apache web server</li>
+                        <li>MySQL database</li>
+                        <li>PHP programming language</li>
+                    </ul>
+                </li>
+                <li><strong>MAMP</strong> - macOS-specific stack
+                    <ul>
+                        <li>macOS operating system</li>
+                        <li>Apache web server</li>
+                        <li>MySQL database</li>
+                        <li>PHP programming language</li>
+                    </ul>
+                </li>
+                <li><strong>Node.js</strong> - JavaScript runtime
+                    <ul>
+                        <li>Built-in HTTP server capabilities</li>
+                        <li>NPM package manager</li>
+                        <li>Express.js framework</li>
+                        <li>Real-time development features</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <h3>Benefits of Local Development</h3>
+            <ul>
+                <li><strong>Offline Development</strong> - Work without internet connection</li>
+                <li><strong>Fast Testing</strong> - Immediate feedback on changes</li>
+                <li><strong>Safe Environment</strong> - Test without affecting live sites</li>
+                <li><strong>Database Access</strong> - Full control over data and settings</li>
+                <li><strong>Debugging Tools</strong> - Access to detailed error information</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Browser Developer Tools</h2>
+            <p>Modern browsers include powerful development tools for debugging and testing web applications.</p>
+
+            <h3>Key Developer Tool Features</h3>
+            <h4>Browser Developer Tools</h4>
+            <ul>
+                <li><strong>Element Inspector:</strong> View and modify HTML/CSS - Debug layout issues, test styling changes</li>
+                <li><strong>Console:</strong> Debug JavaScript - View errors, test code snippets</li>
+                <li><strong>Network Tab:</strong> Monitor HTTP requests - Check loading times, debug API calls</li>
+                <li><strong>Performance Profiler:</strong> Analyze page performance - Optimize loading speed, find bottlenecks</li>
+                <li><strong>Device Simulation:</strong> Test responsive design - Check mobile compatibility</li>
+            </ul>
+
+            <h3>Accessing Developer Tools</h3>
+            <ul>
+                <li><strong>Chrome:</strong> F12 or Ctrl+Shift+I (Cmd+Option+I on Mac)</li>
+                <li><strong>Firefox:</strong> F12 or Ctrl+Shift+I (Cmd+Option+I on Mac)</li>
+                <li><strong>Safari:</strong> Cmd+Option+I (must enable in preferences)</li>
+                <li><strong>Edge:</strong> F12 or Ctrl+Shift+I</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>File Organization and Project Structure</h2>
+            <p>Proper file organization is essential for maintainable web projects.</p>
+
+            <h3>Typical Web Project Structure</h3>
+            <pre>
+project-folder/
+├── index.html
+├── about.html
+├── contact.html
+├── css/
+│   ├── style.css
+│   └── reset.css
+|
+├── images/
+│   ├── logo.png
+│   ├── banner.jpg
+│   └── icons/
+|
+└── docs/
+    └── readme.txt
+            </pre>
+
+            <h3>File Naming Best Practices</h3>
+            <ul>
+                <li><strong>Use lowercase</strong> - Avoid uppercase letters in file names</li>
+                <li><strong>Use hyphens</strong> - Separate words with hyphens, not spaces</li>
+                <li><strong>Be descriptive</strong> - Use meaningful names that describe content</li>
+                <li><strong>Avoid special characters</strong> - Stick to letters, numbers, and hyphens</li>
+                <li><strong>Use consistent extensions</strong> - .html for web pages, .css for styles</li>
+            </ul>
+
+            <h3>Folder Organization Tips</h3>
+            <ul>
+                <li><strong>Separate by type</strong> - Group similar files together (CSS, JS, images)</li>
+                <li><strong>Use subdirectories</strong> - Organize large projects with nested folders</li>
+                <li><strong>Keep assets organized</strong> - Separate images by purpose or page</li>
+                <li><strong>Document structure</strong> - Include README files explaining organization</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Testing and Debugging Web Applications</h2>
+            <p>Testing is a crucial part of the web development process to ensure applications work correctly across different environments.</p>
+
+            <h3>Types of Testing</h3>
+            <ul>
+                <li><strong>Browser Compatibility Testing</strong>
+                    <ul>
+                        <li>Test in multiple browsers (Chrome, Firefox, Safari, Edge)</li>
+                        <li>Check different browser versions</li>
+                        <li>Verify functionality across platforms</li>
+                    </ul>
+                </li>
+                <li><strong>Responsive Design Testing</strong>
+                    <ul>
+                        <li>Test on various screen sizes</li>
+                        <li>Check mobile and tablet layouts</li>
+                        <li>Verify touch interactions</li>
+                    </ul>
+                </li>
+                <li><strong>Performance Testing</strong>
+                    <ul>
+                        <li>Measure page load times</li>
+                        <li>Check image optimization</li>
+                        <li>Test with slow internet connections</li>
+                    </ul>
+                </li>
+                <li><strong>Accessibility Testing</strong>
+                    <ul>
+                        <li>Test with screen readers</li>
+                        <li>Check keyboard navigation</li>
+                        <li>Verify color contrast</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <h3>Common Debugging Techniques</h3>
+            <ul>
+                <li><strong>Console Logging</strong> - Use console.log() to track JavaScript execution</li>
+                <li><strong>Element Inspection</strong> - Examine HTML structure and CSS properties</li>
+                <li><strong>Network Monitoring</strong> - Check for failed requests or slow loading</li>
+                <li><strong>Validation Tools</strong> - Use HTML and CSS validators</li>
+                <li><strong>Error Messages</strong> - Read and understand browser error messages</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 CS 44105 Web Programming Course | Lecture 3: Internet and Working with Web Development</p>
+    </footer>
+</body>
+</html>
